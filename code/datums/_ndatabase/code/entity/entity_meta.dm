@@ -106,6 +106,8 @@
 /datum/entity_meta/proc/make_new_by_index(datum/db/index/I, list/values)
 	if(!I)
 		CRASH("Attempted to create entity without index. Entity is [type]")
+	if(!(I.hints & DB_INDEXHINT_UNIQUE))
+		CRASH("Attempted to create entity with not unique index. Entity is [type]")
 	if(length(I.fields) != length(values))
 		CRASH("Attempted to create entity with keys and values mismatch. Entity is [type]")
 	var/strval = I.get_strval(values)
@@ -124,6 +126,8 @@
 	remove_managed_keys(ET)
 	ET.__keys_cache = list()
 	for(var/datum/db/index/I as anything in indexes)
+		if(!(I.hints & DB_INDEXHINT_UNIQUE))
+			continue
 		var/strval = ""
 		for(var/field in I.fields)
 			strval += "[field]:[ET.vars[field]];"

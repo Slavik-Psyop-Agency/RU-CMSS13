@@ -24,7 +24,7 @@
 	var/status
 	var/datum/entity_meta/metadata
 	var/__key_synced = FALSE
-	var/list/__keys_cache = list()
+	var/list/__keys_cache
 
 /datum/entity/proc/save()
 	if(__key_synced && !id)
